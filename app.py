@@ -19,10 +19,10 @@ st.subheader("Input data baru")
 pbaru = []
 cols = st.columns(3)
 
-# for idx, kode in enumerate(kodeGejala):
-#     with cols[idx % 3]:
-#         aktif = st.checkbox(kode, value=(idx in [0, 2, 3, 5]))
-#         pbaru.append(1 if aktif else 0)
+for idx, kode in enumerate(kodeGejala):
+    with cols[idx % 3]:
+        aktif = st.checkbox(kode, value=False)
+        pbaru.append(1 if aktif else 0)
 
 st.caption(f"`{pbaru}`")
 
