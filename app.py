@@ -57,16 +57,6 @@ def hitung_cosine(baru, dataset):
 
     return hasilSimilarity
 
-# def hitung_cosine(baru, dataset):
-#     hasil = []
-#     mag_baru = sqrt(sum(x ** 2 for x in baru))
-#     for baris in dataset:
-#         dot = sum(baru[a] * baris[a] for a in range(len(baris)))
-#         mag_data = sqrt(sum(x ** 2 for x in baris))
-#         penyebut = mag_baru * mag_data
-#         hasil.append(0.0 if penyebut == 0 else dot / penyebut)
-#     return hasil
-
 metode = st.radio(
     "Pilih metode yang ingin ditampilkan:",
     ["Keduanya", "Euclidean Distance", "Cosine Similarity"],
