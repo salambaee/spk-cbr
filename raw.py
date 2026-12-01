@@ -6,7 +6,7 @@ datasetPerbandingan = [
     [0,0,0,1,0,0,1,1,1]
 ]
 
-pbaru = [1,0,1,1,0,0,0,1,0]
+pbaru = [1,0,1,1,0,1,0,0,0]
 
 
 def distanceMeasure():
