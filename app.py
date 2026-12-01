@@ -26,13 +26,25 @@ for idx, kode in enumerate(kodeGejala):
 
 st.caption(f"`{pbaru}`")
 
-
-def hitung_euclidean(baru, dataset):
+def hitung_euclidean():
+    temp = []
     hasil = []
-    for baris in dataset:
-        selisih_kuadrat = sum((baru[a] - baris[a]) ** 2 for a in range(len(baris)))
-        hasil.append(sqrt(selisih_kuadrat))
-    return hasil
+    hasil_distance = []
+    for i in range(len(datasetPerbandingan)):
+        for a in range(len(datasetPerbandingan[i])):
+            d = pow((pbaru[a] - datasetPerbandingan[i][a]), 2)
+            temp.append(d)
+        hasil.append(sum(temp))
+        temp.clear()
+        hasil_distance.append(sqrt(hasil[i]))
+    return hasil_distance
+
+# def hitung_euclidean(baru, dataset):
+#     hasil = []
+#     for baris in dataset:
+#         selisih_kuadrat = sum((baru[a] - baris[a]) ** 2 for a in range(len(baris)))
+#         hasil.append(sqrt(selisih_kuadrat))
+#     return hasil
 
 def hitung_cosine(baru, dataset):
     hasilSimilarity = []
