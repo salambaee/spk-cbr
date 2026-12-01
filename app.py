@@ -37,15 +37,15 @@ def hitung_euclidean(baru, dataset):
 def hitung_cosine(baru, dataset):
     hasilSimilarity = []
 
-    for i in range(len(datasetPerbandingan)):
+    for i in range(len(dataset)):
         temp = []
         magnitudeBaru = 0
         magnitudeDataset = 0
-        for a in range(len(datasetPerbandingan[i])):
-            b = pbaru[a] * datasetPerbandingan[i][a]
+        for a in range(len(dataset[i])):
+            b = baru[a] * dataset[i][a]
             temp.append(b)
-            magnitudeBaru += pow(pbaru[a], 2)
-            magnitudeDataset += pow(datasetPerbandingan[i][a], 2)
+            magnitudeBaru += pow(baru[a], 2)
+            magnitudeDataset += pow(dataset[i][a], 2)
 
         pembilang = sum(temp)
         penyebut = sqrt(magnitudeBaru) * sqrt(magnitudeDataset)
