@@ -75,7 +75,7 @@ metode = st.radio(
     horizontal=True,
 )
 
-jarak = hitung_euclidean(pbaru, datasetPerbandingan)
+jarak = hitung_euclidean()
 kemiripan = hitung_cosine(pbaru, datasetPerbandingan)
 
 rows = []
