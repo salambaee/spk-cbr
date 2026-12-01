@@ -34,15 +34,38 @@ def hitung_euclidean(baru, dataset):
         hasil.append(sqrt(selisih_kuadrat))
     return hasil
 
-def hitung_cosine(baru, dataset):
-    hasil = []
-    mag_baru = sqrt(sum(x ** 2 for x in baru))
-    for baris in dataset:
-        dot = sum(baru[a] * baris[a] for a in range(len(baris)))
-        mag_data = sqrt(sum(x ** 2 for x in baris))
-        penyebut = mag_baru * mag_data
-        hasil.append(0.0 if penyebut == 0 else dot / penyebut)
-    return hasil
+def hitung_cosine():
+    hasilSimilarity = []
+
+    for i in range(len(datasetPerbandingan)):
+        temp = []
+        magnitudeBaru = 0
+        magnitudeDataset = 0
+        for a in range(len(datasetPerbandingan[i])):
+            b = pbaru[a] * datasetPerbandingan[i][a]
+            temp.append(b)
+            magnitudeBaru += pow(pbaru[a], 2)
+            magnitudeDataset += pow(datasetPerbandingan[i][a], 2)
+
+        pembilang = sum(temp)
+        penyebut = sqrt(magnitudeBaru) * sqrt(magnitudeDataset)
+        if penyebut == 0:
+            similarity = 0
+        else:
+            similarity = pembilang / penyebut
+        hasilSimilarity.append(similarity)
+
+    return hasilSimilarity
+
+# def hitung_cosine(baru, dataset):
+#     hasil = []
+#     mag_baru = sqrt(sum(x ** 2 for x in baru))
+#     for baris in dataset:
+#         dot = sum(baru[a] * baris[a] for a in range(len(baris)))
+#         mag_data = sqrt(sum(x ** 2 for x in baris))
+#         penyebut = mag_baru * mag_data
+#         hasil.append(0.0 if penyebut == 0 else dot / penyebut)
+#     return hasil
 
 metode = st.radio(
     "Pilih metode yang ingin ditampilkan:",
