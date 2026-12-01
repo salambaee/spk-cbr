@@ -34,7 +34,7 @@ def hitung_euclidean(baru, dataset):
         hasil.append(sqrt(selisih_kuadrat))
     return hasil
 
-def hitung_cosine():
+def hitung_cosine(baru, dataset):
     hasilSimilarity = []
 
     for i in range(len(datasetPerbandingan)):
